@@ -1,0 +1,320 @@
+/* Voice Orb - Clean White Theme with Black Accents */
+
+.orbContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+}
+
+/* Main orb circle */
+.orb {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.9) 0%, rgba(50, 50, 50, 0.8) 100%);
+  border: 3px solid rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(0, 0, 0, 0.15),
+    inset 0 0 30px rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.orb:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(0, 0, 0, 0.2),
+    inset 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+/* Static state - when idle */
+.orb.idle {
+  background: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.3) 0%, rgba(100, 100, 100, 0.2) 100%);
+  box-shadow:
+    0 0 20px rgba(0, 0, 0, 0.2),
+    0 0 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Active session state - pulsing glow */
+.orb.session {
+  animation: sessionPulse 2s ease-in-out infinite;
+}
+
+@keyframes sessionPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 30px rgba(0, 0, 0, 0.3),
+      0 0 60px rgba(0, 0, 0, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 50px rgba(0, 0, 0, 0.5),
+      0 0 100px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Listening state - when user is talking */
+.orb.listening {
+  animation: listeningPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes listeningPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 30px rgba(0, 0, 0, 0.35),
+      0 0 60px rgba(0, 0, 0, 0.2),
+      inset 0 0 30px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 50px rgba(0, 0, 0, 0.5),
+      0 0 100px rgba(0, 0, 0, 0.3),
+      inset 0 0 50px rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Animated state - when AI is speaking */
+.orb.speaking {
+  animation: breathe 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 30px rgba(0, 0, 0, 0.3),
+      0 0 60px rgba(0, 0, 0, 0.15),
+      inset 0 0 30px rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 50px rgba(0, 0, 0, 0.5),
+      0 0 100px rgba(0, 0, 0, 0.3),
+      inset 0 0 50px rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Ripple effects - energy waves */
+.ripple {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.orb.speaking .ripple:nth-child(1) {
+  animation: rippleOut 2s ease-out infinite;
+}
+
+.orb.speaking .ripple:nth-child(2) {
+  animation: rippleOut 2s ease-out infinite 0.5s;
+}
+
+.orb.speaking .ripple:nth-child(3) {
+  animation: rippleOut 2s ease-out infinite 1s;
+}
+
+.orb.speaking .ripple:nth-child(4) {
+  animation: rippleOut 2s ease-out infinite 1.5s;
+}
+
+.orb.listening .ripple:nth-child(1) {
+  animation: rippleOut 1.5s ease-out infinite;
+}
+
+.orb.listening .ripple:nth-child(2) {
+  animation: rippleOut 1.5s ease-out infinite 0.375s;
+}
+
+.orb.listening .ripple:nth-child(3) {
+  animation: rippleOut 1.5s ease-out infinite 0.75s;
+}
+
+.orb.listening .ripple:nth-child(4) {
+  animation: rippleOut 1.5s ease-out infinite 1.125s;
+}
+
+@keyframes rippleOut {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Inner glow effect */
+.innerGlow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0.4;
+}
+
+.orb.speaking .innerGlow,
+.orb.listening .innerGlow {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.15) rotate(180deg);
+  }
+}
+
+/* Energy particles effect */
+.particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+}
+
+.orb.speaking .particle,
+.orb.listening .particle {
+  animation: particleFloat 3s ease-in-out infinite;
+}
+
+.orb.speaking .particle:nth-child(5),
+.orb.listening .particle:nth-child(5) {
+  left: 20%;
+  animation-delay: 0s;
+}
+
+.orb.speaking .particle:nth-child(6),
+.orb.listening .particle:nth-child(6) {
+  left: 40%;
+  animation-delay: 0.5s;
+}
+
+.orb.speaking .particle:nth-child(7),
+.orb.listening .particle:nth-child(7) {
+  left: 60%;
+  animation-delay: 1s;
+}
+
+.orb.speaking .particle:nth-child(8),
+.orb.listening .particle:nth-child(8) {
+  left: 80%;
+  animation-delay: 1.5s;
+}
+
+@keyframes particleFloat {
+  0% {
+    bottom: 20%;
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-30px) scale(1.2);
+  }
+  100% {
+    bottom: 80%;
+    opacity: 0;
+    transform: translateY(-60px) scale(0.8);
+  }
+}
+
+/* Status indicator text */
+.status {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Rajdhani', sans-serif;
+  color: rgba(0, 0, 0, 0.4);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transition: all 0.3s ease;
+}
+
+.status.active {
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Processing state */
+.orb.processing {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Close button for ending session */
+.closeButton {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 68, 68, 0.2);
+  border: 2px solid #ff4444;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.3s ease;
+  font-size: 24px;
+  color: #ff4444;
+  font-weight: 700;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+}
+
+.closeButton:hover {
+  background: #ff4444;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+  transform: scale(1.1);
+}
+
+/* Wrapper for orb controls */
+.orbWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}

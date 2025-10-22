@@ -1,0 +1,406 @@
+ Download the React DevTools for a better development experience: https://react.dev/link/react-devtools
+ [Vosk] Loading model from backend...
+ [DEBUG] isListening: false transcript:   processing: false
+ [Vosk] Loading model from backend...
+ [DEBUG] isListening: false transcript:   processing: false
+ LOG (VoskAPI:ReadDataFiles():src/model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ReadDataFiles():src/model.cc:213) Decoding params beam=10 max-active=3000 lattice-beam=2
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ReadDataFiles():src/model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ReadDataFiles():src/model.cc:216) Silence phones 1:2:3:4:5:6:7:8:9:10
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func2007 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func2007 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:RemoveOrphanNodes():nnet-nnet.cc:948) Removed 0 orphan nodes.
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func2007 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:RemoveOrphanComponents():nnet-nnet.cc:847) Removing 0 orphan components.
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func2007 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ReadDataFiles():src/model.cc:248) Loading i-vector extractor from /vosk/http___localhost_8000_api_vosk_model/ivector/final.ie
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ReadDataFiles():src/model.cc:248) Loading i-vector extractor from /vosk/http___localhost_8000_api_vosk_model/ivector/final.ie
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:183) Computing derived variables for iVector extractor
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:198) Done.
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ReadDataFiles():src/model.cc:282) Loading HCL and G from /vosk/http___localhost_8000_api_vosk_model/graph/HCLr.fst /vosk/http___localhost_8000_api_vosk_model/graph/Gr.fst
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+ LOG (VoskAPI:ComputeDerivedVars():ivector-extractor.cc:198) Done.
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:1
+$func1127 @ 00be932e:1
+$func292 @ 00be932e:1
+$func2709 @ 00be932e:1
+$func347 @ 00be932e:1
+$func94 @ 00be932e:1
+$func4328 @ 00be932e:1
+$func116 @ 00be932e:1
+$func4046 @ 00be932e:1
+$func4073 @ 00be932e:1
+constructor$Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ unknown
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+425dc140-1817-4e85-bb91-45031125b798:39 LOG (VoskAPI:ReadDataFiles():src/model.cc:282) Loading HCL and G from /vosk/http___localhost_8000_api_vosk_model/graph/HCLr.fst /vosk/http___localhost_8000_api_vosk_model/graph/Gr.fst
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:0x1e93fc
+$func1127 @ 00be932e:0x9203e
+$func292 @ 00be932e:0x1fa5a
+$func2709 @ 00be932e:0x1db6d2
+$func347 @ 00be932e:0x23ec1
+$func94 @ 00be932e:0x37ed
+$func4328 @ 00be932e:0x267134
+$func116 @ 00be932e:0x4363
+$func4046 @ 00be932e:0x254b54
+$func4073 @ 00be932e:0x259c78
+constructor$Model @ VM33:8
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ VM11:4
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+425dc140-1817-4e85-bb91-45031125b798:39 LOG (VoskAPI:ReadDataFiles():src/model.cc:303) Loading winfo /vosk/http___localhost_8000_api_vosk_model/graph/phones/word_boundary.int
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:0x1e93fc
+$func1127 @ 00be932e:0x9203e
+$func292 @ 00be932e:0x1fa5a
+$func2709 @ 00be932e:0x1db6d2
+$func347 @ 00be932e:0x23ec1
+$func94 @ 00be932e:0x37ed
+$func4328 @ 00be932e:0x267134
+$func116 @ 00be932e:0x4363
+$func4046 @ 00be932e:0x255a5f
+$func4073 @ 00be932e:0x259c78
+constructor$Model @ VM33:8
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ VM11:4
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+useVoskVoice.js:36 [Vosk] Model loaded successfully (offline voice recognition ready)
+425dc140-1817-4e85-bb91-45031125b798:39 LOG (VoskAPI:ReadDataFiles():src/model.cc:303) Loading winfo /vosk/http___localhost_8000_api_vosk_model/graph/phones/word_boundary.int
+put_char @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+write @ 425dc140-1817-4e85-bb91-45031125b798:39
+doWritev @ 425dc140-1817-4e85-bb91-45031125b798:39
+_fd_write @ 425dc140-1817-4e85-bb91-45031125b798:39
+$func2957 @ 00be932e:0x1e93fc
+$func1127 @ 00be932e:0x9203e
+$func292 @ 00be932e:0x1fa5a
+$func2709 @ 00be932e:0x1db6d2
+$func347 @ 00be932e:0x23ec1
+$func94 @ 00be932e:0x37ed
+$func4328 @ 00be932e:0x267134
+$func116 @ 00be932e:0x4363
+$func4046 @ 00be932e:0x255a5f
+$func4073 @ 00be932e:0x259c78
+constructor$Model @ VM33:8
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:39
+Model @ VM11:4
+(anonymous) @ 425dc140-1817-4e85-bb91-45031125b798:250
+useVoskVoice.js:36 [Vosk] Model loaded successfully (offline voice recognition ready)
+Chat.jsx:105 [Chat] Starting voice session
+useVoskVoice.js:64 [Vosk] Starting session
+useVoskVoice.js:118 [Deprecation] The ScriptProcessorNode is deprecated. Use AudioWorkletNode instead. (https://bit.ly/audio-worklet)
+(anonymous) @ useVoskVoice.js:118
+useVoskVoice.js:141 [Vosk] Listening started
+Chat.jsx:84 [DEBUG] isListening: true transcript:   processing: false
+useVoskVoice.js:101 [Vosk] Partial: what's that
+Chat.jsx:84 [DEBUG] isListening: true transcript:  what's that processing: false
+useVoskVoice.js:101 [Vosk] Partial: were
+Chat.jsx:84 [DEBUG] isListening: true transcript:  were processing: false
+useVoskVoice.js:101 [Vosk] Partial: what sub
+Chat.jsx:84 [DEBUG] isListening: true transcript:  what sub processing: false
+useVoskVoice.js:101 [Vosk] Partial: what sub gp
+Chat.jsx:84 [DEBUG] isListening: true transcript:  what sub gp processing: false
+useVoskVoice.js:101 [Vosk] Partial: what sub gp three
+Chat.jsx:84 [DEBUG] isListening: true transcript:  what sub gp three processing: false
+useVoskVoice.js:101 [Vosk] Partial: what sub gp three
+useVoskVoice.js:101 [Vosk] Partial: what sub gp three
+useVoskVoice.js:73 [Vosk] Result: Object
+useVoskVoice.js:79 [Vosk] Final text: what sub gp three
+Chat.jsx:84 [DEBUG] isListening: true transcript:  what sub gp three what sub gp three processing: false
+useVoskVoice.js:90 [Vosk] Silence detected, processing...
+Chat.jsx:48 [Chat] Silence detected event received
+Chat.jsx:52 [Chat] Processing transcript:  what sub gp three
+Chat.jsx:120 [Chat] Sending message:  what sub gp three
+Chat.jsx:130 [Chat] Calling backend API...
+Chat.jsx:84 [DEBUG] isListening: true transcript:   processing: true
+:8000/api/chat:1  Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+Chat.jsx:148 [Chat] Error: Error generating response: Expected where to have exactly one operator, got {'user_id': '18883111-396d-4a14-8589-126e714bf527', 'account_type': 'individual'} AxiosError
+handleSendMessage @ Chat.jsx:148
+Chat.jsx:84 [DEBUG] isListening: true transcript:   processing: false
+useVoskVoice.js:73 [Vosk] Result: Object
+useVoskVoice.js:73 [Vosk] Result: Object
+useVoskVoice.js:73 [Vosk] Result: Object
+useVoskVoice.js:73 [Vosk] Result: Object

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text-to-Speech Test</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .test-section {
+      margin: 25px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 120px;
+      margin-top: 10px;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .stop-btn {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    .status {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .status.speaking {
+      background: #d4edda;
+      color: #155724;
+      border: 2px solid #c3e6cb;
+    }
+
+    .status.idle {
+      background: #fff3cd;
+      color: #856404;
+      border: 2px solid #ffeaa7;
+    }
+
+    .voice-settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .setting {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #555;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    select {
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .info {
+      background: #e7f3ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      border-left: 4px solid #2196F3;
+    }
+
+    .value-display {
+      display: inline-block;
+      background: #667eea;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔊 Text-to-Speech Test</h1>
+
+    <div class="test-section">
+      <h3>Test TTS with Custom Text</h3>
+      <textarea id="customText" placeholder="Enter text to speak...">Hello! This is a text-to-speech test for the VoiceRAG project. The system is working correctly and can speak any text you provide.</textarea>
+
+      <div class="voice-settings">
+        <div class="setting">
+          <label>Rate: <span class="value-display" id="rateValue">1.0</span></label>
+          <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+        </div>
+
+        <div class="setting">
+          <label>Pitch: <span class="value-display" id="pitchValue">1.0</span></label>
+          <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+        </div>
+
+        <div class="setting">
+          <label>Volume: <span class="value-display" id="volumeValue">1.0</span></label>
+          <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+        </div>
+
+        <div class="setting">
+          <label>Voice:</label>
+          <select id="voiceSelect">
+            <option>Loading voices...</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="speakCustomText()">🗣️ Speak</button>
+      <button onclick="stopSpeaking()" class="stop-btn">⏹️ Stop</button>
+      <button onclick="pauseSpeaking()">⏸️ Pause</button>
+      <button onclick="resumeSpeaking()">▶️ Resume</button>
+
+      <div id="status" class="status idle">Ready to speak</div>
+    </div>
+
+    <div class="test-section">
+      <h3>Quick Tests</h3>
+      <button onclick="speakQuick('Short test message.')">Short Message</button>
+      <button onclick="speakQuick('This is a longer test message to demonstrate the text-to-speech capabilities of the VoiceRAG system. It can handle multiple sentences and punctuation marks.')">Long Message</button>
+      <button onclick="speakQuick('Testing numbers: 1, 2, 3, 4, 5. And special characters: hello@example.com, #hashtag, $100.')">Numbers & Symbols</button>
+    </div>
+
+    <div class="info">
+      <strong>ℹ️ Browser Support:</strong> This test uses the Web Speech API's SpeechSynthesis feature, which is supported in Chrome, Edge, Safari, and most modern browsers.
+      <br><br>
+      <strong>🎤 Your VoiceRAG Implementation:</strong> The project uses the same API in <code>useVoskVoice.js</code> and <code>useVoice.js</code>.
+    </div>
+  </div>
+
+  <script>
+    let synthesis = window.speechSynthesis;
+    let voices = [];
+
+    // Load available voices
+    function loadVoices() {
+      voices = synthesis.getVoices();
+      const voiceSelect = document.getElementById('voiceSelect');
+
+      if (voices.length > 0) {
+        voiceSelect.innerHTML = '';
+        voices.forEach((voice, index) => {
+          const option = document.createElement('option');
+          option.value = index;
+          option.textContent = `${voice.name} (${voice.lang})`;
+          voiceSelect.appendChild(option);
+        });
+      }
+    }
+
+    // Load voices on page load
+    loadVoices();
+    if (synthesis.onvoiceschanged !== undefined) {
+      synthesis.onvoiceschanged = loadVoices;
+    }
+
+    // Update value displays
+    document.getElementById('rate').addEventListener('input', (e) => {
+      document.getElementById('rateValue').textContent = e.target.value;
+    });
+
+    document.getElementById('pitch').addEventListener('input', (e) => {
+      document.getElementById('pitchValue').textContent = e.target.value;
+    });
+
+    document.getElementById('volume').addEventListener('input', (e) => {
+      document.getElementById('volumeValue').textContent = e.target.value;
+    });
+
+    function speakCustomText() {
+      const text = document.getElementById('customText').value;
+      speak(text);
+    }
+
+    function speakQuick(text) {
+      speak(text);
+    }
+
+    function speak(text) {
+      if (!text) {
+        alert('Please enter some text to speak');
+        return;
+      }
+
+      // Cancel any ongoing speech
+      synthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+
+      // Apply settings
+      utterance.rate = parseFloat(document.getElementById('rate').value);
+      utterance.pitch = parseFloat(document.getElementById('pitch').value);
+      utterance.volume = parseFloat(document.getElementById('volume').value);
+
+      // Apply selected voice
+      const voiceIndex = document.getElementById('voiceSelect').value;
+      if (voices[voiceIndex]) {
+        utterance.voice = voices[voiceIndex];
+      }
+
+      // Event handlers
+      utterance.onstart = () => {
+        console.log('[TTS] Speech started');
+        const status = document.getElementById('status');
+        status.className = 'status speaking';
+        status.textContent = '🗣️ Speaking...';
+      };
+
+      utterance.onend = () => {
+        console.log('[TTS] Speech ended');
+        const status = document.getElementById('status');
+        status.className = 'status idle';
+        status.textContent = '✅ Finished speaking';
+      };
+
+      utterance.onerror = (event) => {
+        console.error('[TTS] Speech error:', event.error);
+        const status = document.getElementById('status');
+        status.className = 'status idle';
+        status.textContent = `❌ Error: ${event.error}`;
+      };
+
+      // Speak!
+      synthesis.speak(utterance);
+      console.log('[TTS] Speaking:', text.substring(0, 50) + '...');
+    }
+
+    function stopSpeaking() {
+      synthesis.cancel();
+      const status = document.getElementById('status');
+      status.className = 'status idle';
+      status.textContent = '⏹️ Stopped';
+    }
+
+    function pauseSpeaking() {
+      synthesis.pause();
+      const status = document.getElementById('status');
+      status.className = 'status idle';
+      status.textContent = '⏸️ Paused';
+    }
+
+    function resumeSpeaking() {
+      synthesis.resume();
+      const status = document.getElementById('status');
+      status.className = 'status speaking';
+      status.textContent = '🗣️ Speaking...';
+    }
+
+    // Test if speech synthesis is supported
+    if (!('speechSynthesis' in window)) {
+      alert('Sorry, your browser does not support speech synthesis (text-to-speech).');
+      document.body.innerHTML = '<h1 style="color:red; text-align:center; margin-top:100px;">Browser does not support Speech Synthesis API</h1>';
+    } else {
+      console.log('[TTS] Speech Synthesis API is supported');
+      console.log('[TTS] Available voices:', synthesis.getVoices().length);
+    }
+  </script>
+</body>
+</html>
