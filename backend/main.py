@@ -28,6 +28,8 @@ from auth import (
 from services.file_processor import file_processor
 from services.rag import rag_service
 from services.llm import llm_service
+from services.tts import tts_service
+from services.whisper_stt import whisper_stt_service
 from services.db_connector import db_connector
 
 # Create tables
@@ -583,7 +585,8 @@ async def chat(
         )
 
         # If we got very few results, try again with relaxed search
-        if query_results and len(query_results.get('documents', [[]])[0]) < 3:
+        documents = query_results.get('documents', [[]])
+        if query_results and documents and len(documents) > 0 and len(documents[0]) < 3:
             print(f"[RAG] First query returned {len(query_results.get('documents', [[]])[0])} results, trying broader search...")
             query_results = rag_service.query(
                 query_text=refined_query,  # Use refined query
@@ -592,9 +595,10 @@ async def chat(
             )
 
         # Build context
-        if query_results and len(query_results.get('documents', [[]])[0]) > 0:
+        documents = query_results.get('documents', [[]])
+        if query_results and documents and len(documents) > 0 and len(documents[0]) > 0:
             context = rag_service.build_context(query_results)
-            print(f"[RAG] Retrieved {len(query_results.get('documents', [[]])[0])} chunks from documents")
+            print(f"[RAG] Retrieved {len(documents[0])} chunks from documents")
         else:
             context = "No relevant document context found for this query."
             print(f"[RAG] No documents found matching query")
@@ -637,6 +641,87 @@ async def chat(
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error generating response: {str(e)}"
+        )
+
+
+# ============================================================================
+# Text-to-Speech Endpoint
+# ============================================================================
+
+class TTSRequest(BaseModel):
+    text: str
+
+@app.post("/api/tts")
+async def text_to_speech(
+    request: TTSRequest,
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Convert text to speech using ElevenLabs
+    Returns audio/mpeg stream
+    """
+    try:
+        from fastapi.responses import StreamingResponse
+        import io
+
+        # Generate speech
+        audio_bytes = await tts_service.generate_speech(request.text)
+
+        # Return as streaming audio
+        return StreamingResponse(
+            io.BytesIO(audio_bytes),
+            media_type="audio/mpeg",
+            headers={
+                "Content-Disposition": "inline; filename=speech.mp3"
+            }
+        )
+    except ValueError as e:
+        # API key not set - return message for client to use fallback
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(e)
+        )
+    except Exception as e:
+        print(f"[TTS] Error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"TTS error: {str(e)}"
+        )
+
+
+# ============================================================================
+# Speech-to-Text Endpoint (Whisper)
+# ============================================================================
+
+@app.post("/api/whisper/transcribe")
+async def whisper_transcribe(
+    audio: UploadFile = File(...),
+    current_user: User = Depends(get_current_user)
+):
+    """
+    Transcribe audio to text using OpenAI Whisper API
+    Supports: mp3, mp4, mpeg, mpga, m4a, wav, webm
+    """
+    try:
+        print(f"[Whisper] Received audio file: {audio.filename}, type: {audio.content_type}")
+
+        # Transcribe audio
+        text = await whisper_stt_service.transcribe(audio)
+
+        print(f"[Whisper] Transcription: {text}")
+
+        return {"text": text}
+    except ValueError as e:
+        # API key not set - return error for client to use fallback
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(e)
+        )
+    except Exception as e:
+        print(f"[Whisper] Error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Transcription error: {str(e)}"
         )
 
 

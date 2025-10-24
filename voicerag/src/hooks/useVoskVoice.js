@@ -34,8 +34,12 @@ export const useVoskVoice = () => {
       if (voices.length > 0) {
         console.log('[Vosk] Available voices:', voices.map(v => `${v.name} (${v.lang})`));
 
-        // Priority order for voice selection (best quality voices on Windows)
+        // Priority order for voice selection (best quality voices)
         const voicePriorities = [
+          // Mac Premium voices (most natural)
+          (v) => (v.name.includes('Samantha') || v.name.includes('Alex')) && v.lang.startsWith('en'),
+          // Mac Enhanced voices
+          (v) => v.name.includes('Enhanced') && v.lang.startsWith('en'),
           // Microsoft Natural voices (best quality, neural TTS)
           (v) => v.name.includes('Natural') && v.lang.startsWith('en'),
           // Microsoft Online voices (also good quality)
@@ -272,6 +276,58 @@ export const useVoskVoice = () => {
 
     console.log('[Vosk] Speaking:', text.substring(0, 50) + '...');
     console.log('[Vosk] Full text length:', text.length, 'characters');
+
+    // Try ElevenLabs TTS first
+    try {
+      console.log('[Vosk] Attempting ElevenLabs TTS...');
+      const token = localStorage.getItem('access_token');
+      const response = await fetch('http://localhost:8000/api/tts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({ text })
+      });
+
+      if (response.ok) {
+        console.log('[Vosk] ✅ Using ElevenLabs TTS');
+        const audioBlob = await response.blob();
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const audio = new Audio(audioUrl);
+
+        setIsSpeaking(true);
+        isListeningRef.current = false;
+        setIsListening(false);
+
+        audio.onended = () => {
+          console.log('[Vosk] ✅ ElevenLabs TTS finished');
+          setIsSpeaking(false);
+          URL.revokeObjectURL(audioUrl);
+
+          // Resume listening after delay
+          console.log('[Vosk] Waiting 1.5 seconds before resuming listening...');
+          setTimeout(() => {
+            console.log('[Vosk] NOW resuming listening after speech...');
+            if (inSession) {
+              isListeningRef.current = true;
+              setIsListening(true);
+              console.log('[Vosk] 🟢 Microphone RESUMED and ready');
+            }
+          }, 1500);
+        };
+
+        audio.play();
+        return; // Success - don't use fallback
+      } else if (response.status !== 503) {
+        console.warn('[Vosk] ElevenLabs TTS failed:', response.status);
+      }
+    } catch (err) {
+      console.log('[Vosk] ElevenLabs not available, using browser TTS:', err.message);
+    }
+
+    // Fallback to browser TTS
+    console.log('[Vosk] Using browser TTS fallback');
 
     // Cancel any ongoing speech
     synthesisRef.current.cancel();

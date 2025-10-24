@@ -72,7 +72,11 @@ Return ONLY the refined query, nothing else."""
         }
 
         try:
-            async with httpx.AsyncClient(timeout=10.0) as client:
+            async with httpx.AsyncClient(
+                timeout=10.0,
+                verify=True,
+                http2=False  # Disable HTTP/2 to avoid SSL issues
+            ) as client:
                 response = await client.post(
                     self.api_url,
                     headers={
@@ -209,8 +213,12 @@ Please provide a clear, concise answer based on the context above."""
         }
 
         try:
-            # Make API request
-            async with httpx.AsyncClient(timeout=30.0) as client:
+            # Make API request with SSL verification and HTTP/2 disabled
+            async with httpx.AsyncClient(
+                timeout=30.0,
+                verify=True,
+                http2=False  # Disable HTTP/2 to avoid SSL issues
+            ) as client:
                 response = await client.post(
                     self.api_url,
                     headers=headers,

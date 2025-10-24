@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { sendChatMessage } from '../services/api';
-import { useVoskVoice } from '../hooks/useVoskVoice';
+import { useWhisperVoice } from '../hooks/useWhisperVoice';
 import VoiceOrb from '../components/VoiceOrb';
 import FileUpload from '../components/FileUpload';
 import FileManager from '../components/FileManager';
@@ -29,7 +29,7 @@ export default function Chat() {
     clearTranscript,
     pauseListening,
     resumeListening,
-  } = useVoskVoice();
+  } = useWhisperVoice();
 
   const messagesEndRef = useRef(null);
   const processingTranscriptRef = useRef(false);
@@ -182,6 +182,40 @@ export default function Chat() {
       endSession();
     }
   };
+
+  // Listen for Whisper transcription completion
+  useEffect(() => {
+    const handleWhisperTranscription = (event) => {
+      const { text } = event.detail;
+
+      if (!text || !text.trim()) {
+        console.log('[Chat] ⚠️ Empty transcription, ignoring');
+        return;
+      }
+
+      if (processingTranscriptRef.current || processing) {
+        console.log('[Chat] ⚠️ Already processing, ignoring transcription');
+        return;
+      }
+
+      console.log('[Chat] ✅ Whisper transcription complete, processing:', text);
+      processingTranscriptRef.current = true;
+
+      // Process the message
+      handleSendMessage(text);
+
+      // Reset processing flag after a delay
+      setTimeout(() => {
+        processingTranscriptRef.current = false;
+      }, 1000);
+    };
+
+    window.addEventListener('whisperTranscriptionComplete', handleWhisperTranscription);
+
+    return () => {
+      window.removeEventListener('whisperTranscriptionComplete', handleWhisperTranscription);
+    };
+  }, [processing, handleSendMessage]);
 
   return (
     <div className={styles.container}>
